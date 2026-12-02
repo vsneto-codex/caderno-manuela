@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SUPERBASE para os pais</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: página de lançamento para pais, entusiasmada e honesta
+   IDEA a escada: cada seção é uma escada, cada ano é um degrau, cada capítulo dá uma faixa
+   PICTURE a coleção real em escadaria: as 40 lombadas subindo do 5º ao 9º ano
+   COLOUR azul-cobalto da marca, ciano, dourado das conquistas, vermelho do Português
+   TYPE Archivo 900 (a letra das capas) + Inter
+   LAYOUT laptop: título em cima, escadaria de lombadas larga embaixo; celular: título, escadaria encaixada na largura */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f1e);--ink:light-dark(#0f1830,#eaeef8);--soft:light-dark(#4b5675,#a8b2cc);--line:light-dark(#dfe4f0,#273152);--tint:light-dark(#eef3fd,#121935);--cob:#0e2a78;--deep:#071542;--cyan:#21b5e8;--gold:#f5b82e;--red:#c8142f;--green:#0d8a3e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.6vw,50px);font-weight:900}
+h3{font-size:21px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(17px,1.7vw,20px);color:var(--soft);max-width:36em;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.gold{background:var(--gold);color:#1b1300}
+.btn.ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+img.zoom{cursor:zoom-in}
+
+/* topo */
+.hero{background:radial-gradient(90% 70% at 85% 0%,#2453c9 0%,var(--cob) 42%,var(--deep) 100%);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:0;overflow:hidden}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--cob);border-radius:12px;padding:6px 14px;font:900 20px Archivo,sans-serif}
+.logo b{color:var(--cyan)}
+.logo svg{width:20px;height:20px}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.nav nav a{text-decoration:none;color:#d7e2ff}
+.nav nav a:hover{color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px 56px;align-items:end;margin-top:clamp(36px,6vw,72px)}
+.hero h1{font-size:clamp(42px,6.6vw,84px);font-weight:900}
+.hero h1 span{color:var(--gold)}
+.hero .lead{color:#d2ddfa}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px}
+.facts div{border-top:2px solid var(--cyan);padding-top:10px}
+.facts strong{display:block;font:900 clamp(28px,3.4vw,40px)/1 Archivo,sans-serif;white-space:nowrap}
+.facts span{font-size:14px;color:#c3d1f5}
+.stairs{display:flex;align-items:flex-end;justify-content:center;gap:var(--g,14px);margin-top:clamp(36px,5vw,60px)}
+.grp{display:flex;flex-direction:column;align-items:stretch}
+.books{display:flex;align-items:flex-end;gap:2px;padding:0 6px}
+.books img{height:var(--h,260px);width:auto;border-radius:2px 2px 0 0;box-shadow:2px 0 4px rgba(0,0,0,.35);transition:transform .2s;cursor:zoom-in}
+.books img:hover{transform:translateY(-8px)}
+.books i{width:6px}
+.riser{background:linear-gradient(180deg,#f3f6ff,#b9c8ee);color:var(--cob);border-radius:4px 4px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:8px;box-shadow:inset 0 6px 0 #ffffff}
+.riser b{font:900 clamp(16px,2vw,24px) Archivo,sans-serif;white-space:nowrap}
+.riser small{font-size:12px;font-weight:600;opacity:.75;white-space:nowrap}
+
+/* promessa */
+.promise{background:var(--bg)}
+.promise .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:start}
+.promise h2 span{color:var(--cyan)}
+.promise p{font-size:clamp(17px,1.6vw,19px);color:var(--soft)}
+.promise p+p{margin-top:14px}
+.promise strong{color:var(--ink)}
+
+/* escada da seção */
+.steps{background:var(--tint)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:36px;align-items:center}
+.ladder{display:flex;align-items:flex-end;gap:6px;height:320px}
+.ladder button{flex:1;border:0;border-radius:8px 8px 0 0;background:#0f6a3b;color:#fff;text-align:left;padding:12px 10px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;font:600 13px Inter,sans-serif;transition:background .2s,transform .2s}
+.ladder button b{font:900 26px/1 Archivo,sans-serif;display:block;margin-bottom:6px}
+.ladder button[aria-pressed=true]{background:var(--gold);color:#1b1300;transform:translateY(-6px)}
+.ladder button:hover{filter:brightness(1.1)}
+.ends{display:flex;justify-content:space-between;font-weight:700;font-size:13px;color:var(--soft);margin-top:8px}
+.detail{margin-top:24px}
+.detail h3{font-size:28px}
+.detail p{color:var(--soft);font-size:17px;margin-top:10px;max-width:32em}
+.pageframe{background:#fff;border-radius:8px;box-shadow:0 24px 40px -20px rgba(10,20,60,.45);overflow:hidden;max-width:470px;margin-left:auto;width:100%}
+.pageframe img{display:block;width:100%}
+
+/* experimente */
+.try .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px 64px;align-items:start}
+.stages{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.stages button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+.stages button[aria-pressed=true]{background:var(--cob);color:#fff;border-color:var(--cob)}
+.card{border:2px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);background:var(--bg)}
+.tag{display:inline-block;background:var(--tint);color:var(--cob);font-weight:700;font-size:13px;border-radius:6px;padding:3px 10px}
+.q{font:800 clamp(19px,2vw,23px)/1.3 Archivo,sans-serif;margin:14px 0 18px}
+.ord{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:380px}
+.ord div{border:2px solid var(--line);border-radius:10px;text-align:center;padding:8px 0}
+.ord div.hl{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.ord big{display:block;font:900 30px/1.1 Archivo,sans-serif}
+.ord small{font-size:13px;color:var(--soft);font-weight:700}
+.ord small.blank{color:transparent;border-bottom:2px dashed var(--soft);display:inline-block;width:28px}
+.how{margin:18px 0 0;padding-left:22px}
+.how li{margin-bottom:6px}
+.how li.hide{list-style:none;margin-left:-22px;color:var(--soft);font-style:italic}
+.ans{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.ans input{font:600 18px Inter,sans-serif;width:9em;min-height:48px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ans button{min-height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--cob);color:#fff;font:700 16px Inter,sans-serif;cursor:pointer}
+.fb{margin-top:12px;font-weight:700;min-height:1.6em}
+.fb.ok{color:var(--green)}
+.fb.no{color:var(--red)}
+
+/* faixas */
+.belts{background:var(--deep);color:#fff}
+.belts .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px 64px;align-items:center}
+.belts .lead{color:#c8d5f6}
+.beltrow{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,16px);margin-top:34px}
+.belt{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px}
+.belt svg{width:100%;max-width:120px;height:auto}
+.belt span{font-weight:700;font-size:14px}
+.belts .gate{margin-top:30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:16px}
+.belts .gate div{border-left:4px solid var(--gold);padding-left:14px;color:#c8d5f6;font-size:15px}
+.belts .gate b{display:block;color:#fff;font:800 17px Archivo,sans-serif;margin-bottom:2px}
+.stack2{position:relative;height:clamp(380px,44vw,540px)}
+.stack2 img{position:absolute;width:68%;border-radius:6px;box-shadow:0 24px 40px -18px rgba(0,0,0,.7);background:#fff}
+.stack2 img:first-child{left:0;top:0;transform:rotate(-4deg)}
+.stack2 img:last-child{right:0;bottom:0;transform:rotate(3deg)}
+
+/* pais */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+.three figure{margin:0}
+.three .pageframe{max-width:none;margin:0}
+.three figcaption{margin-top:16px}
+.three figcaption p{color:var(--soft);margin-top:6px}
+
+/* provas */
+.exam{background:var(--tint)}
+.exam .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 64px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.ticks{margin-top:24px;display:grid;gap:12px}
+.ticks div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.ticks svg{width:24px;height:24px;margin-top:2px}
+.ticks p{color:var(--soft)}
+.ticks b{color:var(--ink)}
+.fan{position:relative;height:clamp(360px,42vw,520px)}
+.fan img{position:absolute;width:52%;border-radius:6px;background:#fff;box-shadow:0 22px 36px -18px rgba(10,20,60,.55)}
+.fan img:nth-child(1){left:0;top:8%;transform:rotate(-6deg)}
+.fan img:nth-child(2){left:24%;top:0;z-index:2}
+.fan img:nth-child(3){right:0;top:10%;transform:rotate(6deg)}
+
+/* celular */
+.phone-band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.phone{width:min(300px,100%);margin:0 auto;border-radius:38px;background:#0d1226;padding:12px;box-shadow:0 30px 50px -24px rgba(10,20,60,.6)}
+.screen{background:#fff;color:#14213d;border-radius:28px;padding:22px 18px 18px;min-height:520px;font-size:14px}
+.screen .bar{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#556;margin-bottom:14px}
+.screen h4{font:800 17px Archivo,sans-serif;margin:0 0 4px}
+.screen .sub{color:#667;font-size:13px;margin-bottom:12px}
+.conta{font:700 26px/1.15 "Courier New",monospace;text-align:right;width:max-content;margin:0 auto 12px;letter-spacing:.12em}
+.conta .vai{font-size:14px;color:var(--red);display:block;height:16px}
+.conta .lin{border-top:3px solid #14213d;display:block}
+.pstep{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid #e6e9f2;opacity:.25;transition:opacity .3s}
+.pstep.on{opacity:1}
+.pstep i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--cob);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.screen button{width:100%;margin-top:12px;min-height:44px;border:0;border-radius:12px;background:var(--cyan);color:#062033;font:800 15px Inter,sans-serif;cursor:pointer}
+.feat{margin-top:26px;display:grid;gap:18px}
+.feat>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.feat svg{width:44px;height:44px}
+.feat p{color:var(--soft)}
+
+/* números */
+.nums{background:var(--cob);color:#fff}
+.ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ngrid strong{display:block;font:900 clamp(36px,5vw,60px)/1 Archivo,sans-serif;color:var(--gold);white-space:nowrap}
+.ngrid span{display:block;margin-top:8px;color:#d2ddfa}
+
+/* livros 3D */
+.kit{background:linear-gradient(180deg,var(--bg) 0%,var(--tint) 100%);overflow:hidden}
+.kit .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.kit .lead strong{color:var(--ink)}
+.row3d{display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.row3d img{width:auto;height:var(--bh,300px);margin-left:calc(var(--bh,300px)*-.30);filter:drop-shadow(0 18px 18px rgba(10,20,60,.25));transition:transform .25s;cursor:zoom-in;position:relative}
+.row3d img:first-child{margin-left:0}
+.row3d img:hover{transform:translateY(-12px);z-index:5}
+.row3d .split{width:calc(var(--bh,300px)*.12)}
+.kit .row3d{--bh:min(320px,calc(90vw / 4.9))}
+.year .row3d{--bh:min(250px,calc(42vw / 2.6));justify-content:flex-start}
+@media(max-width:700px){.year .row3d{--bh:calc(88vw / 2.6)}}
+.close .row3d{--bh:min(200px,calc(88vw / 6));margin:0 auto 34px}
+/* carrossel e página do livro */
+#colecao{padding-left:0;padding-right:0}
+#colecao>.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.filters{display:flex;flex-wrap:wrap;gap:4px 24px}
+.filters .tabs{margin:20px 0 4px}
+.car{display:flex;gap:clamp(8px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px max(5vw,16px) 22px;scroll-padding:0 max(5vw,16px);scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.bk{flex:0 0 auto;width:clamp(150px,19vw,230px);scroll-snap-align:start;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;padding:0;font:inherit}
+.bk img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 16px rgba(10,20,60,.22));transition:transform .25s}
+.bk:hover img,.bk:focus-visible img{transform:translateY(-10px) rotate(-1deg)}
+.bk b{display:block;font:800 17px Archivo,sans-serif;margin-top:8px}
+.bk span{display:block;color:var(--soft);font-size:14px}
+.bk em{font-style:normal;font-size:12px;font-weight:700;color:var(--soft);background:var(--tint);border-radius:999px;padding:1px 8px;margin-left:4px}
+.carnav{display:flex;align-items:center;gap:14px}
+.carnav button,.bp .nav2 button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.carnav span{color:var(--soft);font-size:14px}
+.bp{position:fixed;inset:0;z-index:8;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+.bp .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 10px) max(5vw,16px) 10px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bp .back{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px Inter,sans-serif;cursor:pointer}
+.bp .nav2{display:flex;gap:8px}
+.bphero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px 64px;align-items:center}
+.p{--acc:var(--red)}.m{--acc:#1d4fd1}
+.bpfig{position:relative;text-align:center}
+.bpfig::before{content:"";position:absolute;inset:12% 6% 4%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 30%,transparent),transparent);z-index:0}
+.bpfig img{position:relative;z-index:1;width:min(100%,460px);height:auto;filter:drop-shadow(0 30px 26px rgba(10,20,60,.3));cursor:zoom-in}
+.views{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap;position:relative;z-index:1}
+.views button{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 14px Inter,sans-serif;cursor:pointer}
+.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.kick{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:4px 14px}
+.bphero h2{margin-top:14px}
+.bphero .lead{margin-top:12px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.stat div{border-top:3px solid var(--acc);padding-top:10px}
+.stat strong{display:block;font:900 clamp(24px,3vw,34px)/1 Archivo,sans-serif;white-space:nowrap}
+.stat span{font-size:14px;color:var(--soft)}
+.caps{display:grid;gap:14px;margin-top:8px}
+.cap{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:18px;border:2px solid var(--line);border-radius:16px;background:var(--bg)}
+.cap>b{font:900 34px/1 Archivo,sans-serif;color:var(--acc)}
+.cap h3{font-size:20px}
+.cap ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.cap li{background:var(--tint);border-radius:8px;padding:4px 10px;font-size:14px}
+.cols2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px 56px;align-items:start}
+.every{display:grid;gap:12px;margin-top:8px}
+.every div{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;color:var(--soft)}
+.every svg{width:22px;height:22px;margin-top:2px}
+.every b{color:var(--ink)}
+.sibs{display:flex;gap:6px;align-items:flex-end;margin-top:6px;max-width:460px}
+.sibs button{border:0;background:none;padding:0;cursor:pointer;width:25%;opacity:.5;transition:opacity .2s}
+.sibs button[aria-current=true]{opacity:1}
+.sibs img{width:100%;display:block}
+.bp h4{font:800 22px Archivo,sans-serif;margin:0 0 12px}
+.note2{font-size:14px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.bphero,.cols2{grid-template-columns:minmax(0,1fr)}.bpfig img{width:min(78%,380px)}}
+@media(max-width:520px){.stat{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px}.stat strong{font-size:22px}}
+/* folheador */
+.flipband{background:linear-gradient(180deg,var(--deep),#0c2366);color:#fff;overflow:hidden}
+.flipband .lead{color:#c8d5f6;margin-top:0}
+.flipband h4{color:#fff}
+.fbx{display:flex;justify-content:center;margin-top:30px;perspective:2400px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fbook{position:relative;width:calc(var(--pw)*2);height:var(--ph);filter:drop-shadow(0 30px 30px rgba(0,0,0,.45))}
+.fbook.one{width:var(--pw)}
+.fbook::before{content:"";position:absolute;inset:-10px -12px -12px;border-radius:8px;background:var(--acc);z-index:-1}
+.fbook::after{content:"";position:absolute;left:calc(var(--pw) - 1px);top:0;width:2px;height:100%;background:rgba(0,0,0,.25)}
+.fbook.one::after{display:none}
+.fpg{position:absolute;top:0;width:var(--pw);height:var(--ph);background:#fdfdfb;overflow:hidden;cursor:pointer}
+.fpg.L{left:0}.fpg.R{left:var(--pw)}
+.fbook.one .fpg.L{display:none}.fbook.one .fpg.R,.fbook.one .leaf{left:0}
+.fpg img,.leaf img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fpg.L::after,.fpg.R::after,.leaf .f::after,.leaf .b::after{content:"";position:absolute;inset:0;pointer-events:none}
+.fpg.L::after,.leaf .b::after{background:linear-gradient(90deg,transparent 80%,rgba(0,0,0,.16))}
+.fpg.R::after,.leaf .f::after{background:linear-gradient(90deg,rgba(0,0,0,.16),transparent 18%)}
+.fbook.one .fpg.R::after{background:none}
+.leaf{position:absolute;top:0;left:var(--pw);width:var(--pw);height:var(--ph);transform-origin:left center;transform-style:preserve-3d;z-index:3;transition:transform .8s cubic-bezier(.35,.1,.25,1)}
+.leaf .f,.leaf .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fdfdfb;overflow:hidden}
+.leaf .b{transform:rotateY(180deg)}
+.blank{position:absolute;inset:0;background:linear-gradient(135deg,#f3f1ea,#e7e4da)}
+.lock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(8,18,52,.86);color:#fff;font:700 clamp(12px,1.4vw,15px) Inter,sans-serif;border-radius:999px;padding:8px 16px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.lock svg{width:16px;height:16px}
+.fbnav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:30px}
+.fbnav button{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:24px;cursor:pointer}
+.fbnav button:disabled{opacity:.3;cursor:default}
+.fbnav span{min-width:11em;text-align:center;color:#c8d5f6;font-size:15px;font-variant-numeric:tabular-nums}
+.fbhint{text-align:center;color:#9fb0d6;font-size:14px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+/* coleção */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.year{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.subj h3{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:19px}
+.subj h3 em{font-style:normal;font-size:13px;font-weight:700;background:var(--tint);color:var(--soft);border-radius:999px;padding:2px 10px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none}
+.vols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vols img{width:100%;display:block;border-radius:4px;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}
+.vols small{display:block;text-align:center;color:var(--soft);font-size:13px;margin-top:6px}
+
+/* por dentro */
+.inside{background:var(--tint)}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;scrollbar-width:thin;margin-top:22px}
+.rail figure{flex:0 0 clamp(240px,27vw,320px);margin:0;scroll-snap-align:start}
+.rail img{display:block;width:100%;border-radius:6px;background:#fff;box-shadow:0 14px 26px -14px rgba(10,20,60,.5)}
+.rail figcaption{margin-top:10px}
+.rail figcaption b{display:block;font:800 16px Archivo,sans-serif}
+.rail figcaption span{color:var(--soft);font-size:14px}
+.railnav{display:flex;gap:10px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+
+/* perguntas */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 64px}
+details{border-bottom:2px solid var(--line);padding:16px 0}
+summary{font:800 18px Archivo,sans-serif;cursor:pointer;list-style-position:outside}
+details p{color:var(--soft);margin-top:10px}
+
+/* fim */
+.close{background:radial-gradient(80% 90% at 50% 0%,#2453c9,var(--deep));color:#fff;text-align:center}
+.close h2{font-size:clamp(34px,5.4vw,64px);max-width:14em;margin:0 auto}
+.close h2 span{color:var(--gold)}
+.close .lead{color:#d2ddfa;margin:18px auto 0}
+.close .cta{justify-content:center}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:64px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:#b9c6ea;text-align:left}
+
+/* ampliar */
+.lb{position:fixed;inset:0;background:rgba(5,10,25,.94);display:flex;align-items:center;justify-content:center;z-index:9;padding:calc(env(safe-area-inset-top,0px) + 56px) 12px calc(env(safe-area-inset-bottom,0px) + 64px)}
+.lb img{max-width:min(96vw,980px);max-height:100%;object-fit:contain;border-radius:4px;background:#fff}
+.lb button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .x{top:calc(env(safe-area-inset-top,0px) + 8px);right:12px}
+.lb .pv{left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+.lb .nx{right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)}
+.lb p{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);left:72px;right:72px;text-align:center;color:#dfe6f7;font-size:14px}
+
+@media(max-width:960px){.hgrid,.promise .wrap,.sgrid,.try .wrap,.belts .wrap,.exam .wrap,.phone-band .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}.pageframe{margin:0 auto}.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.nav nav{display:none}.three{grid-template-columns:minmax(0,1fr)}.year{grid-template-columns:minmax(0,1fr)}.ladder{height:280px}.ladder button{font-size:0;padding:10px 4px;align-items:center}.ladder button b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.books img,.ladder button,.pstep{transition:none}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="nav">
+      <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 11H9v6h6v-6h5.5z" fill="#21b5e8"/><rect x="5" y="19" width="14" height="2.6" rx="1" fill="#0e2a78"/></svg>SUPER<b>BASE</b></span>
+      <nav><a href="#metodo">O método</a><a href="#experimente">Experimente</a><a href="#pais">Para os pais</a><a href="#colecao">A coleção</a><a href="#perguntas">Perguntas</a></nav>
+    </div>
+    <div class="hgrid">
+      <div>
+        <h1>Todo gênio começou no <span>primeiro degrau.</span></h1>
+        <p class="lead">A Coleção SUPERBASE mostra ao seu filho cada passo, do 5º ao 9º ano, em Matemática e Português. O caminho está no livro. O esforço é dele. E você vê cada degrau que ele sobe.</p>
+        <div class="cta"><a class="btn gold" href="#metodo">Ver como funciona</a><a class="btn ghost" href="#colecao">Conhecer os livros</a></div>
+      </div>
+      <div class="facts">
+        <div><strong>40</strong><span>livros, do 5º ao 9º ano</span></div>
+        <div><strong>+23 mil</strong><span>exercícios com resposta, só no 5º ano</span></div>
+        <div><strong>6</strong><span>degraus em toda seção, sempre na mesma ordem</span></div>
+        <div><strong>100%</strong><span>das habilidades da BNCC do ano</span></div>
+      </div>
+    </div>
+    <div class="stairs" id="stairs" aria-label="As 40 lombadas da coleção, subindo do 5º ao 9º ano"></div>
+  </div>
+</header>
+
+<section class="band promise">
+  <div class="wrap">
+    <h2>Nenhum livro fabrica um gênio. <span>Este mostra o caminho.</span></h2>
+    <div>
+      <p>Toda criança é capaz de ir longe. O que falta, quase sempre, é o próximo passo bem explicado, a prática na medida certa e alguém percebendo o avanço.</p>
+      <p>É isso que a SUPERBASE organiza. <strong>Um método antes da conta, a ajuda que vai sumindo, um teste no fim de cada seção e desafios no estilo das provas mais exigentes.</strong> Não prometemos resultado. Damos as condições, página por página, para o seu filho chegar lá.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band kit">
+  <div class="wrap">
+    <div>
+      <h2>O 5º ano inteiro, em 8 livros.</h2>
+      <p class="lead">Português e Matemática, 4 volumes cada, para acompanhar o ano letivo. <strong>Mais de 23 mil exercícios, todos com resposta</strong>, e cada volume com folha de acompanhamento, diagnóstico, simulados e certificado.</p>
+    </div>
+    <div class="row3d" id="kit5"></div>
+  </div>
+</section>
+
+<section class="band steps" id="metodo">
+  <div class="wrap">
+    <h2>Cada seção é uma escada. Ninguém pula degrau.</h2>
+    <p class="lead">São seis degraus, sempre na mesma ordem. A criança sabe onde está e qual é o próximo passo. Toque em um degrau e veja a página de verdade.</p>
+    <div class="sgrid">
+      <div>
+        <div class="ladder" id="ladder" role="group" aria-label="Os seis degraus"></div>
+        <div class="ends"><span>Do zero</span><span>Alto nível</span></div>
+        <div class="detail"><h3 id="stepT"></h3><p id="stepD"></p></div>
+      </div>
+      <div class="pageframe"><img id="stepImg" class="zoom" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="band try" id="experimente">
+  <div class="wrap">
+    <div>
+      <h2>A ajuda vai sumindo. A criança fica.</h2>
+      <p class="lead">No Treino, o exemplo começa resolvido, depois aparece pela metade e, por fim, some. É assim que o método vira hábito. Faça os três, do jeito que estão no livro.</p>
+      <div class="stages" id="stages" role="group" aria-label="Etapas"></div>
+    </div>
+    <div class="card" id="tryCard" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band belts">
+  <div class="wrap">
+    <div>
+      <h2>Da faixa branca à preta, capítulo por capítulo.</h2>
+      <p class="lead">Como no caratê, cada capítulo vale uma faixa. No fim de cada seção há um Portão de 10 questões: com 8 acertos, a criança pinta o selo e segue. Com menos, refaz os exercícios indicados e tenta de novo.</p>
+      <div class="beltrow" id="beltrow" aria-hidden="true"></div>
+      <div class="gate">
+        <div><b>Portão</b>10 questões sem olhar o livro, para saber se a seção ficou firme.</div>
+        <div><b>Certificado</b>No fim do volume, as faixas conquistadas, com a assinatura de quem acompanhou.</div>
+      </div>
+    </div>
+    <div class="stack2"><img class="zoom" data-g="p5-22" src="img/p5-22.jpg" alt="Página do Portão A e Portão B"><img class="zoom" data-g="p5-263" src="img/p5-263.jpg" alt="Certificado de faixas conquistadas"></div>
+  </div>
+</section>
+
+<section class="band" id="pais">
+  <div class="wrap">
+    <h2>Você acompanha sem precisar ser professor.</h2>
+    <p class="lead">Tudo o que o seu filho faz fica anotado no próprio livro. Em dois minutos, você sabe onde ele está, o que já domina e o que precisa refazer.</p>
+    <div class="three">
+      <figure><div class="pageframe"><img class="zoom" data-g="m5-7" src="img/m5-7.jpg" alt="Folha de acompanhamento" loading="lazy"></div><figcaption><h3>Folha de acompanhamento</h3><p>Seção por seção: quando começou, quando terminou, quantos erros, o que refez e o selo do Portão.</p></figcaption></figure>
+      <figure><div class="pageframe"><img class="zoom" data-g="p5-5" src="img/p5-5.jpg" alt="Teste de diagnóstico" loading="lazy"></div><figcaption><h3>Teste de diagnóstico</h3><p>Um no começo do volume, outro no fim. O avanço aparece em números, não em achismo.</p></figcaption></figure>
+      <figure><div class="pageframe"><img class="zoom" data-g="m5-312" src="img/m5-312.jpg" alt="Caderno Meus erros" loading="lazy"></div><figcaption><h3>Caderno “Meus erros”</h3><p>O que fiz, por que errei e como é o certo. O erro vira lição e não se repete.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band exam">
+  <div class="wrap">
+    <div>
+      <h2>Preparado para as provas que vêm depois.</h2>
+      <p class="lead">Além do conteúdo do ano, cada seção traz questões inéditas no estilo das provas mais exigentes, para treinar o raciocínio que elas cobram desde cedo.</p>
+      <div class="chips"><span>Colégio militar</span><span>Olimpíadas</span><span>Concursos</span><span>Avaliações oficiais</span></div>
+      <div class="ticks">
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0d8a3e"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><p><b>Erros de verdade nas alternativas.</b> As opções erradas são os erros que as crianças realmente cometem. Errar ali ensina.</p></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0d8a3e"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><p><b>Segunda fase.</b> Escrever a solução inteira, como nas olimpíadas, e não só marcar a letra.</p></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0d8a3e"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><p><b>Simulados com tempo.</b> No fim de cada volume, para treinar o ritmo do dia da prova.</p></div>
+      </div>
+    </div>
+    <div class="fan"><img class="zoom" data-g="p5-19" src="img/p5-19.jpg" alt="Questões no estilo colégio militar" loading="lazy"><img class="zoom" data-g="m5-306" src="img/m5-306.jpg" alt="Prova no formato de olimpíada" loading="lazy"><img class="zoom" data-g="p5-245" src="img/p5-245.jpg" alt="Segunda fase: escreva a solução" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band phone-band">
+  <div class="wrap">
+    <div>
+      <h2>O livro é a base. O QR Code leva mais longe.</h2>
+      <p class="lead">No papel está o essencial do ano, completo. Mas é nos QR Codes que a coleção não para de crescer: questões novas e variadas, atualizadas ao longo do ano, para a criança sempre ter um próximo desafio. É ali que ela sobe mais degraus. Sem aplicativo e sem custo extra: basta apontar a câmera.</p>
+      <div class="feat">
+        <div><svg viewBox="0 0 44 44"><rect x="4" y="4" width="36" height="36" rx="9" fill="#0d8a3e"/><path d="M12 31l7-8 5 5 9-12" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 16h6v6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Questões novas, sempre</h3><p>O banco de questões on-line vai sendo atualizado, com exercícios diferentes dos do livro, para treinar mais e ir além do básico.</p></div></div>
+        <div><svg viewBox="0 0 44 44"><rect x="4" y="4" width="36" height="36" rx="9" fill="#21b5e8"/><path d="M12 12h8v8h-8zM24 12h8v8h-8zM12 24h8v8h-8zM25 25h3v3h-3zM29 29h3v3h-3zM25 31h2v2h-2z" fill="#062033"/></svg><div><h3>Passo a passo de cada exercício</h3><p>O exercício resolvido, com o porquê de cada passo.</p></div></div>
+        <div><svg viewBox="0 0 44 44"><rect x="4" y="4" width="36" height="36" rx="9" fill="#c8142f"/><path d="M14 18v8h5l7 6V12l-7 6zM29 17c2 3 2 7 0 10" stroke="#fff" stroke-width="2.4" fill="#fff" stroke-linejoin="round"/></svg><div><h3>Ditado com áudio</h3><p>No Português, o QR Code dita as palavras e a criança escreve. Depois confere no livro.</p></div></div>
+        <div><svg viewBox="0 0 44 44"><rect x="4" y="4" width="36" height="36" rx="9" fill="#f5b82e"/><path d="M10 19h24v15H10zM8 14h28v5H8zM22 14v20M22 14c-3-6-10-6-9-1 1 3 9 1 9 1zm0 0c3-6 10-6 9-1-1 3-9 1-9 1z" stroke="#1b1300" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg><div><h3>Atualizações e bônus</h3><p>Quem tem o livro recebe, pelos QR Codes, as novidades e os bônus que vamos liberando: exercícios extras, revisões e mais.</p></div></div>
+      </div>
+    </div>
+    <div class="phone" aria-label="Exemplo do passo a passo no celular">
+      <div class="screen">
+        <div class="bar"><span>9:41</span><span>colecaosuperbase.com.br</span></div>
+        <h4>Exercício 1.252 · item c</h4>
+        <div class="sub">Arme e efetue: 1.080 + 527</div>
+        <div class="conta"><span class="vai" id="vai">&nbsp;</span>1080<br>+&nbsp;527<span class="lin"></span><span id="res">&nbsp;</span></div>
+        <div id="psteps"></div>
+        <button type="button" id="pnext">Próximo passo</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band nums">
+  <div class="wrap ngrid">
+    <div><strong>4</strong><span>volumes por matéria, para acompanhar o ano letivo</span></div>
+    <div><strong>+23 mil</strong><span>exercícios com resposta, só no 5º ano</span></div>
+    <div><strong>2 vezes</strong><span>cada resposta é conferida, por dois caminhos diferentes</span></div>
+    <div><strong>5</strong><span>faixas em cada capítulo, da branca à preta</span></div>
+  </div>
+</section>
+
+<section class="band" id="colecao">
+  <div class="wrap">
+    <h2>Escolha o livro.</h2>
+    <p class="lead">Os 40 livros da coleção, do 5º ao 9º ano. Matemática em azul, Português em vermelho. Toque num livro para abrir a página dele: capítulos, números e páginas de dentro.</p>
+    <div class="filters"><div class="tabs" id="fAno" role="group" aria-label="Ano"></div><div class="tabs" id="fMat" role="group" aria-label="Matéria"></div></div>
+  </div>
+  <div class="car" id="car" aria-label="Livros da coleção"></div>
+  <div class="wrap carnav"><button type="button" id="carP" aria-label="Livros anteriores">‹</button><span id="carCount"></span><button type="button" id="carN" aria-label="Próximos livros">›</button></div>
+</section>
+
+<section class="band inside">
+  <div class="wrap">
+    <h2>Por dentro: páginas de verdade.</h2>
+    <p class="lead">Nada de página bonita e vazia. Estas são páginas do Volume 1 do 5º ano, do jeito que vão impressas.</p>
+    <div class="tabs" id="itabs" role="group" aria-label="Escolha a matéria"><button type="button" id="ip" aria-pressed="true">Português</button><button type="button" id="im" aria-pressed="false">Matemática</button></div>
+    <div class="rail" id="rail"></div>
+    <div class="railnav"><button type="button" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-d="1" aria-label="Próxima">›</button></div>
+  </div>
+</section>
+
+<section class="band faq" id="perguntas">
+  <div class="wrap">
+    <h2>O que os pais costumam perguntar.</h2>
+    <div>
+      <details open><summary>Para qual ano é a coleção?</summary><p>Do 5º ao 9º ano do Ensino Fundamental, em Matemática e Português. Cada ano tem os seus livros, com o conteúdo daquele ano, em 4 volumes por matéria.</p></details>
+      <details><summary>Meu filho consegue estudar sozinho?</summary><p>O livro foi feito para isso: o método e o exemplo vêm antes de cada treino, e a ajuda some aos poucos. Você acompanha pela folha de acompanhamento, sem precisar ensinar a matéria.</p></details>
+      <details open><summary>Precisa de internet?</summary><p>Para estudar o básico, não: o livro traz o conteúdo do ano completo, com todas as respostas no fim de cada volume.</p><p>Mas é com internet que a experiência sobe de nível. Pelos QR Codes chegam questões novas e variadas, atualizadas ao longo do ano, para a criança ir além do livro. Os QR Codes abrem o passo a passo de cada exercício, o ditado com áudio e exercícios extras para quem quer treinar antes do Portão B. E, por eles, quem tem o livro recebe as atualizações e os bônus que vamos liberando ao longo do tempo. Sem aplicativo e sem custo extra: basta apontar a câmera do celular.</p></details>
+      <details><summary>Serve para quem vai fazer prova de colégio militar ou olimpíada?</summary><p>O livro tem questões inéditas no estilo dessas provas, para treinar o raciocínio que elas cobram. A base, porém, é o conteúdo do ano, completo. O livro dá as condições; o resultado vem do esforço da criança.</p></details>
+      <details><summary>Substitui a escola?</summary><p>Não. Ele segue a BNCC e acompanha o que a escola ensina, com método, treino e revisão para fixar.</p></details>
+      <details><summary>E se meu filho errar muito?</summary><p>Errar faz parte da escada. As respostas dizem quais exercícios refazer, o Portão B dá uma segunda chance e o caderno “Meus erros” transforma cada erro em lição.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="band close">
+  <div class="wrap">
+    <div class="row3d" id="kitEnd"></div>
+    <h2>O primeiro degrau cabe <span>na mochila.</span></h2>
+    <p class="lead">Um livro de acompanhamento didático: método, prática e você vendo cada conquista.</p>
+    <div class="cta"><a class="btn gold" href="#colecao">Escolher o ano</a><a class="btn ghost" href="#metodo">Rever o método</a></div>
+    <div class="foot"><span>Coleção SUPERBASE · Matemática e Português · 5º ao 9º ano</span><span>colecaosuperbase.com.br</span></div>
+  </div>
+</footer>
+
+<div class="bp" id="bp" hidden role="dialog" aria-modal="true" aria-labelledby="bpT">
+  <div class="top"><button type="button" class="back" id="bpBack">‹ Coleção</button><div class="nav2"><button type="button" id="bpP" aria-label="Livro anterior">‹</button><button type="button" id="bpN" aria-label="Próximo livro">›</button></div></div>
+  <div id="bpBody"></div>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <button type="button" class="x" id="lbX" aria-label="Fechar">✕</button>
+  <button type="button" class="pv" id="lbP" aria-label="Anterior">‹</button>
+  <button type="button" class="nx" id="lbN" aria-label="Próxima">›</button>
+</div>
+
+<script>
+{
+const anos=[5,6,7,8,9];
+const nome={m:'Matemática',p:'Português'};
+const W={m5:[62,60,51,48],p5:[52,36,47,59],m6:[51,60,57,66],p6:[48,47,34,65]};
+['7','8','9'].forEach(a=>{W['m'+a]=W.m6;W['p'+a]=W.p6;});
+const gal=[];const add=(src,cap)=>gal.push({src,cap})-1;
+const capa=(s,a,v)=>`img/capa-${s}${a}v${v}.jpg`;
+
+/* escadaria de lombadas */
+const stairs=document.getElementById('stairs');
+stairs.innerHTML=anos.map((a,k)=>{const sp=s=>W[s+a].map((w,i)=>`<img data-k="${s}${a}v${i+1}" src="img/lomb-${s}${a}v${i+1}.jpg" width="${w}" height="900" data-i="${add(capa(s,a,i+1),`${nome[s]} · ${a}º ano · Volume ${i+1}`)}" alt="Lombada ${nome[s]} ${a}º ano, volume ${i+1}">`).join('');return `<div class="grp"><div class="books">${sp('m')}<i></i>${sp('p')}</div><div class="riser" data-k="${k}"><b>${a}º ano</b><small>${a>=7?'em produção':'Mat · Port'}</small></div></div>`;}).join('');
+const ratio=anos.reduce((t,a)=>t+[...W['m'+a],...W['p'+a]].reduce((x,y)=>x+y,0)/900,0);
+const fit=()=>{const avail=stairs.clientWidth;const gap=avail<600?6:14;const fixed=anos.length*(12+6+14)+gap*4;const h=Math.max(90,Math.min(300,(avail-fixed)/ratio));stairs.style.setProperty('--h',h+'px');stairs.style.setProperty('--g',gap+'px');const step=Math.max(26,h*.2);stairs.querySelectorAll('.riser').forEach(r=>{r.style.height=(step*(+r.dataset.k+1.4))+'px';});};
+const roS=new ResizeObserver(fit);roS.observe(stairs);
+
+/* degraus */
+const steps=[['Método-base','Antes das contas, a criança aprende um jeito de resolver que funciona sempre. Um caminho só, em passos curtos.','p5-8'],['Exemplo','Um exercício resolvido do começo ao fim, mostrando cada passo do método. É só olhar e entender.','p5-8'],['Treino','Os exercícios começam com a receita ao lado. A cada página ela aparece menos, até a criança fazer sozinha.','m5-102'],['Portão','Um teste de 10 questões. Acertou 8 ou mais? Pode seguir. Menos que isso? Refaz o treino indicado e tenta de novo.','p5-22'],['Outros caminhos','Com o método firme, ela conhece atalhos: outras formas de chegar à mesma resposta.','p5-23'],['Desafio','Questões no estilo de colégio militar, olimpíadas e concursos. Aqui ela usa tudo o que aprendeu.','p5-209']];
+const ladder=document.getElementById('ladder');
+ladder.innerHTML=steps.map((s,i)=>`<button type="button" id="deg${i+1}" aria-pressed="false" style="height:${34+i*13}%"><b>${i+1}</b>${s[0]}</button>`).join('');
+const stepImg=document.getElementById('stepImg');
+const stepGal=steps.map((s,i)=>add(`img/${s[2]}.jpg`,`Degrau ${i+1} · ${s[0]}`));
+const pickStep=i=>{ladder.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.getElementById('stepT').textContent=`Degrau ${i+1} · ${steps[i][0]}`;document.getElementById('stepD').textContent=steps[i][1];stepImg.src=`img/${steps[i][2]}.jpg`;stepImg.alt=`Página do livro: ${steps[i][0]}`;stepImg.dataset.i=stepGal[i];};
+ladder.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pickStep([...ladder.children].indexOf(b));});
+pickStep(0);
+
+/* experimente */
+const ORD=['DM','UM','C','D','U'];
+const NOME={DM:'dezena de milhar',UM:'unidade de milhar',C:'centena',D:'dezena',U:'unidade'};
+const tasks=[
+ {t:'Com o exemplo resolvido',n:'46305',d:1,how:['Escreva as ordens embaixo de cada algarismo.','O 6 está na ordem da unidade de milhar (UM).','Valor: 6 × 1.000 = 6.000.'],ans:'6000',show:true},
+ {t:'Meio caminho',n:'83140',d:1,how:['Escreva as ordens embaixo de cada algarismo. (feito)','O 3 está na ordem da unidade de milhar (UM).','Agora é com você: quanto vale o 3?'],ans:'3000',hideOrd:false},
+ {t:'Sozinho',n:'27596',d:2,how:['Agora sem ajuda. Use os mesmos passos.'],ans:'500',hideOrd:true}];
+const stagesEl=document.getElementById('stages'),card=document.getElementById('tryCard');
+stagesEl.innerHTML=tasks.map((t,i)=>`<button type="button" id="etapa${i+1}" aria-pressed="${i===0}">${i+1}. ${t.t}</button>`).join('');
+const fmt=n=>(+n).toLocaleString('pt-BR');
+const showTask=i=>{const t=tasks[i];stagesEl.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const dig=t.n.split('');const q=`Qual é o valor do algarismo ${dig[t.d]} em ${fmt(t.n)}?`;
+ card.innerHTML=`<span class="tag">Treino · etapa ${i+1} de 3</span><p class="q">${q}</p><div class="ord">${dig.map((g,k)=>`<div class="${(!t.hideOrd&&k===t.d)?'hl':''}"><big>${g}</big>${t.hideOrd?'<small class="blank">__</small>':`<small>${ORD[k]}</small>`}</div>`).join('')}</div><ol class="how">${t.how.map(h=>`<li>${h}</li>`).join('')}</ol>${t.show?`<p class="fb ok">Resposta: ${fmt(t.ans)}</p><div class="ans"><button type="button" id="seguir">Agora é a sua vez</button></div>`:`<div class="ans"><input id="resp" inputmode="numeric" autocomplete="off" aria-label="Sua resposta" placeholder="Valor"><button type="button" id="conf">Conferir</button></div><p class="fb" id="fb"></p>`}`;
+ if(t.show){document.getElementById('seguir').onclick=()=>showTask(1);return;}
+ const inp=document.getElementById('resp'),fb=document.getElementById('fb');
+ const check=()=>{const v=inp.value.replace(/\D/g,'');if(!v){fb.className='fb no';fb.textContent='Escreva um número.';return;}
+  if(v===t.ans){fb.className='fb ok';fb.textContent=i<2?`Isso! ${fmt(t.ans)}. Vamos para a próxima etapa.`:`Pronto: você fez sozinho. O 5 está na centena, então vale ${fmt(t.ans)}.`;if(i<2)setTimeout(()=>showTask(i+1),1400);}
+  else{fb.className='fb no';fb.textContent=i===2?'Quase. Escreva as ordens (DM, UM, C, D, U) embaixo e veja em qual está o 5.':'Quase. Veja a ordem marcada: quantos zeros ela tem?';}};
+ document.getElementById('conf').onclick=check;inp.addEventListener('keydown',e=>{if(e.key==='Enter')check();});};
+stagesEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTask([...stagesEl.children].indexOf(b));});
+showTask(0);
+
+/* faixas */
+const belts=[['Branca','#ffffff','#c9cfdd'],['Amarela','#f5c518','#b88f00'],['Verde','#16a34a','#0d6b30'],['Azul','#2563eb','#173f9e'],['Preta','#111111','#000000']];
+document.getElementById('beltrow').innerHTML=belts.map(([n,c,d],i)=>`<div class="belt" style="padding-bottom:${i*34}px"><svg viewBox="0 0 120 90"><rect x="4" y="18" width="112" height="18" rx="4" fill="${c}" stroke="${d}" stroke-width="2"/><path d="M52 36 40 82h12l8-30 8 30h12L68 36z" fill="${c}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><rect x="48" y="12" width="24" height="30" rx="6" fill="${c}" stroke="${d}" stroke-width="2"/></svg><span>${n}</span></div>`).join('');
+
+/* celular: passo a passo */
+const ps=[['Unidades','0 + 7 = 7. Escreva 7.','7',''],['Dezenas','8 + 2 = 10. Fica 0 e vai 1 para as centenas.','07','1'],['Centenas','0 + 5 + 1 que veio = 6.','607','1'],['Milhar','Só o 1 desce.','1607','1'],['Confira','Pela prova real: 1.607 − 527 = 1.080. Certo!','1607','1']];
+const pEl=document.getElementById('psteps');pEl.innerHTML=ps.map((p,i)=>`<div class="pstep"><i>${i+1}</i><div><b>${p[0]}</b><br>${p[1]}</div></div>`).join('');
+let pk=-1;const res=document.getElementById('res'),vai=document.getElementById('vai'),pn=document.getElementById('pnext');
+const pstep=()=>{pk=pk>=ps.length-1?-1:pk+1;pEl.querySelectorAll('.pstep').forEach((d,i)=>d.classList.toggle('on',i<=pk));res.textContent=pk<0?' ':ps[pk][2].padStart(4,' ');vai.textContent=pk<0||!ps[pk][3]?' ':' '+ps[pk][3]+'  ';pn.textContent=pk>=ps.length-1?'Ver de novo':'Próximo passo';};
+pn.onclick=pstep;pstep();
+
+/* coleção */
+const capaIdx={};anos.forEach(a=>['p','m'].forEach(s=>[1,2,3,4].forEach(v=>{capaIdx[s+a+v]=add(capa(s,a,v),`${nome[s]} · ${a}º ano · Volume ${v}`);})));
+const LIV={"m5v1":{"caps":[{"n":1,"t":"Números naturais","s":["Leitura e escrita","Valor posicional","Comparar e ordenar","Arredondar e estimar","Problemas e desafios"]},{"n":2,"t":"As quatro operações","s":["Adição e subtração","Multiplicação","Divisão","Cálculo mental, estimativa e propriedades","Expressões","Múltiplos e divisores","Problemas e desafios"]}],"ex":4500,"pag":377},"m5v2":{"caps":[{"n":3,"t":"Frações","s":["O que é fração","Fração de quantidade","Equivalência","Comparar e ordenar","Somar e subtrair","Números mistos","Problemas e desafios"]},{"n":4,"t":"Números decimais","s":["Ler e escrever","Fração e decimal","Comparar, ordenar e arredondar","Somar e subtrair","Multiplicar e dividir","Dinheiro e problemas"]}],"ex":4000,"pag":361},"m5v3":{"caps":[{"n":5,"t":"Porcentagem e educação financeira","s":["O que é porcentagem","Equivalências","Calcular","Descontos e acréscimos","Educação financeira","Problemas"]},{"n":6,"t":"Álgebra","s":["Número que falta","Sequências","Proporcionalidade","Partilha desigual","Desafios"]},{"n":7,"t":"Geometria","s":["Plano cartesiano","Movimentação e giros","Polígonos","Sólidos","Ampliar e reduzir","Retas e ângulos","Quadriláteros","Desafios"]}],"ex":3000,"pag":306},"m5v4":{"caps":[{"n":8,"t":"Grandezas e medidas","s":["Comprimento","Massa e capacidade","Tempo","Temperatura","Perímetro e área","Volume","Problemas"]},{"n":9,"t":"Probabilidade e estatística","s":["Resultados possíveis","Chance","Tabelas","Gráficos","Pesquisa"]},{"n":10,"t":"Revisões misturadas","s":["4 simulados"]}],"ex":2500,"pag":292},"p5v1":{"caps":[{"n":1,"t":"Sons e letras","s":["Ordem alfabética e sílabas","Encontros vocálicos, consonantais e dígrafos","S, SS, Ç, C, Z, SC e XC","X ou CH, G ou J, R ou RR, L ou U, M ou N, H","Palavras parecidas","Os porquês"]},{"n":2,"t":"Acentuação e crase","s":["Sílaba tônica","Regras de acentuação","Til, acento diferencial e casos especiais","Crase"]},{"n":3,"t":"Substantivo, artigo e adjetivo","s":["Tipos de substantivo","Gênero","Número","Grau do substantivo","Artigo","Adjetivo"]}],"ex":3000,"pag":316},"p5v2":{"caps":[{"n":4,"t":"Pronome, numeral e verbo","s":["Pronomes pessoais e de tratamento","Possessivos e demonstrativos","Numeral","Verbo: o que é e como se organiza","Tempos do indicativo","Subjuntivo e imperativo","Verbos irregulares do dia a dia"]},{"n":5,"t":"Advérbio, preposição, conjunção e interjeição","s":["Advérbio","Preposição","Conjunção","Interjeição"]}],"ex":1500,"pag":218},"p5v3":{"caps":[{"n":6,"t":"Frase, oração e concordância","s":["Tipos de frase","Sujeito e predicado","Tipos de sujeito","Concordância"]},{"n":7,"t":"Pontuação e discurso","s":["Sinais de pontuação","A vírgula","Discurso direto e indireto"]},{"n":8,"t":"Vocabulário e formação de palavras","s":["Sinônimos e antônimos","Homônimos e parônimos","Prefixos, sufixos e família de palavras","Sentido figurado, expressões, siglas e abreviações","Palavras do dia a dia que quase ninguém conhece de verdade","Palavras para falar e escrever melhor"]}],"ex":2500,"pag":286},"p5v4":{"caps":[{"n":9,"t":"Textos que contam histórias","s":["Fábula","Conto","Lenda e mito","Crônica","Texto de teatro"]},{"n":10,"t":"Textos que informam","s":["Notícia","Verbete e texto de curiosidade","Entrevista e reportagem","Resenha, carta de reclamação e opinião"]},{"n":11,"t":"Textos do dia a dia","s":["Carta, e-mail, bilhete e convite","Receita e instruções","Anúncio e propaganda"]},{"n":12,"t":"Poesia e brincadeiras com a língua","s":["Poema","Cordel, quadrinha e parlenda","Piada, adivinha e trava-língua","Quadrinhos e tirinhas"]},{"n":13,"t":"Regras em contexto","s":["Ortografia e acentuação","Classes de palavras","Frase, concordância e pontuação","Vocabulário e sentido"]}],"ex":2000,"pag":357},"m6v1":{"caps":[{"n":1,"t":"Sistema de numeração","s":["Milhões e bilhões","Valor posicional","Comparar e ordenar","Números romanos e outros sistemas","Arredondar e estimar"]},{"n":2,"t":"Operações com números naturais","s":["As quatro operações","Divisão","Potenciação","Raiz quadrada exata","Expressões numéricas","Propriedades e cálculo mental","Problemas e desafios"]}],"ex":5000,"pag":307},"m6v2":{"caps":[{"n":3,"t":"Múltiplos e divisores","s":["Múltiplos e divisores","Critérios de divisibilidade","Números primos","Decomposição em fatores primos","MMC","MDC","Problemas"]},{"n":4,"t":"Frações","s":["Equivalência e simplificação","Frações impróprias e números mistos","Comparar e ordenar","Somar e subtrair","Fração de uma quantidade","Multiplicar fração por natural","Problemas"]}],"ex":5500,"pag":366},"m6v3":{"caps":[{"n":5,"t":"Números decimais","s":["Ler, escrever e fração decimal","Comparar, ordenar e arredondar","Somar e subtrair","Multiplicar","Dividir","Problemas"]},{"n":6,"t":"Porcentagem e educação financeira","s":["Porcentagem, fração e decimal","Calcular porcentagem","Descontos e acréscimos","Educação financeira","Problemas"]},{"n":7,"t":"Álgebra e proporção","s":["Igualdades","Sequências","Razão e partilha","Proporcionalidade"]}],"ex":5500,"pag":343},"m6v4":{"caps":[{"n":8,"t":"Geometria","s":["Plano cartesiano","Ângulos","Retas","Polígonos e triângulos","Quadriláteros","Prismas e pirâmides","Ampliar e reduzir","Plantas baixas e vistas"]},{"n":9,"t":"Grandezas e medidas","s":["Comprimento, massa e capacidade","Tempo e temperatura","Perímetro","Área","Volume","Problemas"]},{"n":10,"t":"Probabilidade e estatística","s":["Probabilidade","Tabelas","Gráficos","Pesquisa","Algoritmos e fluxogramas"]},{"n":11,"t":"Revisões misturadas","s":["Revisões misturadas"]}],"ex":5000,"pag":400},"p6v1":{"caps":[{"n":1,"t":"Ortografia que cai em prova","s":["Letras que confundem","Por que, porque, por quê, porquê","Mal ou mau, há ou a, onde ou aonde","Hífen","Palavras que quase todo mundo erra"]},{"n":2,"t":"Acentuação e crase","s":["Regras de acentuação","Hiatos e acento diferencial","Crase: a regra e os testes","Crase: proibida e facultativa"]},{"n":3,"t":"Classes de palavras I","s":["Substantivo","Adjetivo e locução adjetiva","Graus do adjetivo","Artigo e numeral","Pronomes pessoais e de tratamento","Outros pronomes"]}],"ex":3500,"pag":292},"p6v2":{"caps":[{"n":4,"t":"O verbo","s":["Tempos e modos","Irregulares e defectivos","Formas nominais e locuções","Vozes do verbo","Correlação dos tempos"]},{"n":5,"t":"Classes de palavras II","s":["Advérbio","Preposição e combinações","Conjunções","Pronome relativo"]},{"n":6,"t":"A frase por dentro","s":["Frase, oração e período","Tipos de sujeito","Predicado e verbos de ligação","Objeto direto e indireto","Adjuntos"]}],"ex":3500,"pag":284},"p6v3":{"caps":[{"n":7,"t":"Concordância, regência e pontuação","s":["Concordância verbal","Concordância nominal","Regência","A vírgula","Outros sinais e discurso"]},{"n":8,"t":"Sentido e formação das palavras","s":["Derivação e composição","Sinônimos, antônimos e parônimos","Figuras de linguagem","Variação linguística","Coesão"]}],"ex":2000,"pag":206},"p6v4":{"caps":[{"n":9,"t":"Textos que contam histórias","s":["Conto e crônica","Fábula e lenda","Trecho de romance"]},{"n":10,"t":"Textos que informam","s":["Notícia e reportagem","Verbete","Infográfico"]},{"n":11,"t":"Textos que convencem","s":["Anúncio e campanha","Carta do leitor","Artigo de opinião"]},{"n":12,"t":"Poesia e humor","s":["Poema e cordel","Tirinha e HQ","Piada"]},{"n":13,"t":"Regras em contexto","s":["Ortografia e acentuação","Classes de palavras","Frase e concordância","Vocabulário e sentido"]}],"ex":2000,"pag":394},"m7v1":{"caps":[{"n":1,"t":"Números naturais: múltiplos, divisores e problemas","s":["Revisão das operações","Múltiplos, divisores e primos","MMC e MDC em problemas","Problemas de contagem"]},{"n":2,"t":"Números inteiros","s":["O que são os números negativos","Comparar e ordenar","Adição e subtração","Multiplicação e divisão","Potências e expressões com inteiros","Problemas"]}],"ex":4500,"pag":null},"m7v2":{"caps":[{"n":3,"t":"Números racionais","s":["O que é número racional","Reta numérica, comparar e ordenar","Somar e subtrair","Multiplicar e dividir","Expressões e problemas"]},{"n":4,"t":"Potências e raízes","s":["Propriedades das potências","Potências de base racional","Raiz quadrada"]},{"n":5,"t":"Porcentagem e matemática financeira","s":["Porcentagem de cabeça e por conta","Aumentos e descontos","Juros simples","Educação financeira"]}],"ex":5500,"pag":null},"m7v3":{"caps":[{"n":6,"t":"Linguagem algébrica","s":["Da frase para a letra","Valor numérico","Expressões equivalentes","Sequências"]},{"n":7,"t":"Equações do 1º grau","s":["Igualdade e balança","Resolver equações","Equações com frações","Problemas com equação","Inequações simples"]},{"n":8,"t":"Razão e proporção","s":["Razão","Proporção","Grandezas diretamente e inversamente proporcionais","Regra de três simples","Divisão proporcional"]}],"ex":5500,"pag":null},"m7v4":{"caps":[{"n":9,"t":"Geometria","s":["Ângulos","Paralelas cortadas por uma transversal","Triângulos","Polígonos","Circunferência","Transformações no plano"]},{"n":10,"t":"Grandezas e medidas","s":["Área de triângulos e quadriláteros","Comprimento e área do círculo","Volume e capacidade","Problemas"]},{"n":11,"t":"Probabilidade e estatística","s":["Probabilidade","Média, moda e amplitude","Gráficos","Pesquisa e fluxogramas"]},{"n":12,"t":"Revisões misturadas","s":["Revisões misturadas"]}],"ex":5000,"pag":null},"m8v1":{"caps":[{"n":1,"t":"Conjuntos numéricos","s":["Naturais, inteiros, racionais e irracionais","Dízimas periódicas e fração geratriz","Reta real e aproximações","Operações com racionais"]},{"n":2,"t":"Potências, raízes e notação científica","s":["Expoente inteiro negativo","Propriedades com expoentes inteiros","Notação científica","Raízes e expoente fracionário","Problemas"]},{"n":3,"t":"Expressões algébricas, produtos notáveis e fatoração","s":["Monômios e polinômios","Operações com polinômios","Produtos notáveis","Fatoração","Fórmulas"]}],"ex":5500,"pag":null},"m8v2":{"caps":[{"n":4,"t":"Porcentagem, juros e contagem","s":["Porcentagens sucessivas","Juros simples e compostos","Educação financeira","Princípio multiplicativo"]},{"n":5,"t":"Equações e sistemas","s":["Equações do 1º grau com frações","Equação com duas incógnitas","Sistemas: método da substituição","Sistemas: método da adição","Problemas com sistemas","Inequações"]},{"n":6,"t":"Equação do 2º grau","s":["Equações do tipo ax² = b","Incompletas ax² + bx = 0","Completas por fatoração","Problemas"]}],"ex":5500,"pag":null},"m8v3":{"caps":[{"n":7,"t":"Grandezas, sequências e regra de três","s":["Sequências recursivas e não recursivas","Grandezas proporcionais e não proporcionais","Regra de três composta","Variação em fórmulas e gráficos"]},{"n":8,"t":"Probabilidade e estatística","s":["Contagem e probabilidade","Escolher o gráfico certo","Tabelas com classes","Média, moda e mediana","Pesquisa amostral"]},{"n":9,"t":"Ângulos e lugares geométricos","s":["Ângulos e paralelas","Mediatriz e bissetriz","Construções com régua e compasso","Ângulos de polígonos"]}],"ex":4500,"pag":null},"m8v4":{"caps":[{"n":10,"t":"Triângulos e quadriláteros","s":["Congruência de triângulos","Provar com congruência","Quadriláteros","Polígonos regulares","Transformações"]},{"n":11,"t":"Áreas e volumes","s":["Áreas de figuras planas","Círculo e coroa circular","Volume de bloco e cilindro","Capacidade e unidades"]},{"n":12,"t":"Revisões misturadas","s":["Revisões misturadas"]}],"ex":5000,"pag":null},"m9v1":{"caps":[{"n":1,"t":"Números reais e radicais","s":["Irracionais e reais","Reta real e intervalos","Radicais","Racionalizar denominadores"]},{"n":2,"t":"Potências e notação científica","s":["Expoente fracionário","Notação científica em problemas","Unidades muito grandes e muito pequenas"]},{"n":3,"t":"Produtos notáveis, fatoração e frações algébricas","s":["Produtos notáveis","Fatoração completa","Frações algébricas","Cálculo esperto"]}],"ex":4500,"pag":null},"m9v2":{"caps":[{"n":4,"t":"Equação do 2º grau","s":["Completar quadrados","Fórmula de Bhaskara e discriminante","Soma e produto das raízes","Problemas","Equações que viram do 2º grau"]},{"n":5,"t":"Funções","s":["O que é função","Função afim","Função quadrática","Problemas com funções"]},{"n":6,"t":"Razões, proporções e matemática financeira","s":["Razões entre grandezas diferentes","Proporcionalidade e regra de três","Porcentagens sucessivas e juros compostos","Educação financeira"]}],"ex":6500,"pag":null},"m9v3":{"caps":[{"n":7,"t":"Teorema de Tales e semelhança","s":["Segmentos proporcionais e teorema de Tales","Semelhança de polígonos","Semelhança de triângulos","Problemas"]},{"n":8,"t":"O triângulo retângulo","s":["Teorema de Pitágoras","Relações métricas","Seno, cosseno e tangente","Problemas"]},{"n":9,"t":"Circunferência e polígonos","s":["Ângulo central e ângulo inscrito","Polígonos regulares inscritos","Arcos e setores","Construções"]}],"ex":4500,"pag":null},"m9v4":{"caps":[{"n":10,"t":"Plano cartesiano, vistas e volumes","s":["Distância e ponto médio","Vistas ortogonais e perspectiva","Volume de prismas e cilindros","Área da superfície"]},{"n":11,"t":"Probabilidade e estatística","s":["Eventos dependentes e independentes","Probabilidade com contagem","Gráficos que enganam e o gráfico certo","Pesquisa e relatório"]},{"n":12,"t":"Revisões e rumo ao ensino médio","s":["Revisão misturada","Rumo ao IF e ao Colégio Militar","Rumo ao ENEM"]}],"ex":5000,"pag":null},"p7v1":{"caps":[{"n":1,"t":"Ortografia e acentuação em textos","s":["Letras que confundem","Porquês, mal/mau, há/a","Hífen com prefixos","Acentuação e o Acordo","Crase dentro de textos"]},{"n":2,"t":"Classes de palavras em uso","s":["Plurais e femininos difíceis","Pronomes oblíquos","Pronomes relativos","Advérbio, preposição e conjunção","Palavras que mudam de classe"]},{"n":3,"t":"O verbo a fundo","s":["Modos e tempos simples","Tempos compostos","Irregulares, abundantes e defectivos","Vozes do verbo","Correlação dos tempos"]}],"ex":3500,"pag":null},"p7v2":{"caps":[{"n":4,"t":"Termos essenciais da oração","s":["Tipos de sujeito","Oração sem sujeito","Tipos de predicado","Predicativo","Transitividade"]},{"n":5,"t":"Termos integrantes e acessórios","s":["Objeto direto e indireto","Complemento nominal","Agente da passiva","Adjunto × complemento","Adjunto adverbial, aposto e vocativo"]},{"n":6,"t":"Período composto por coordenação","s":["Período simples e composto","Assindéticas e sindéticas","Os cinco tipos de coordenadas","A vírgula nas coordenadas"]}],"ex":3500,"pag":null},"p7v3":{"caps":[{"n":7,"t":"Concordância, regência, colocação e pontuação","s":["Concordância verbal","Concordância nominal","Regência verbal e nominal","Colocação dos pronomes","Vírgula, ponto e vírgula e dois-pontos"]},{"n":8,"t":"Sentido, estilo e coesão","s":["Figuras de linguagem","Sentido figurado e ambiguidade","Coesão e coerência","Variação linguística","Vocabulário para redação"]}],"ex":2500,"pag":null},"p7v4":{"caps":[{"n":9,"t":"Narrativas","s":["Conto de mistério","Conto de humor","Trecho de romance","Crônica","Texto de teatro"]},{"n":10,"t":"Textos da imprensa","s":["Notícia","Reportagem","Entrevista","Infográfico","Editorial"]},{"n":11,"t":"Textos que argumentam","s":["Artigo de opinião","Carta do leitor","Resenha","Debate","Propaganda e campanha"]},{"n":12,"t":"Poesia e linguagem visual","s":["Poema e soneto","Cordel","Tirinha e charge","Letra de canção"]},{"n":13,"t":"Regras em contexto","s":["Ortografia e acentuação","Classes de palavras","Frase e concordância","Vocabulário e sentido"]}],"ex":2000,"pag":null},"p8v1":{"caps":[{"n":1,"t":"Ortografia, acentuação e crase: revisão de prova","s":["Palavras mais erradas","Hífen","Acento diferencial","Crase: todos os casos","Parônimos e homônimos"]},{"n":2,"t":"Revisão da oração simples","s":["Sujeito e predicado","Complementos","Adjuntos, aposto e vocativo","Predicativo e predicado","Vozes do verbo"]},{"n":3,"t":"Período composto: coordenação e subordinação","s":["Coordenadas e conjunções","O que é subordinada","Coordenação × subordinação","Orações reduzidas"]}],"ex":3500,"pag":null},"p8v2":{"caps":[{"n":4,"t":"Orações subordinadas substantivas","s":["Subjetiva e objetiva direta","As outras substantivas","O teste do “isso”","Pontuação e conectivos"]},{"n":5,"t":"Orações subordinadas adjetivas","s":["Pronomes relativos","Restritivas e explicativas","Relativo com preposição","Unir duas frases"]},{"n":6,"t":"Orações subordinadas adverbiais","s":["Causa, consequência e finalidade","Condição, concessão e comparação","Tempo, proporção e conformidade","Trocar o conectivo"]}],"ex":3500,"pag":null},"p8v3":{"caps":[{"n":7,"t":"Concordância, regência e colocação","s":["Concordância verbal","Concordância nominal","Regência verbal","Regência nominal e crase","Colocação pronominal"]},{"n":8,"t":"Pontuação, coesão e argumentação","s":["Vírgula: todos os casos","Outros sinais","Conectivos argumentativos","Coesão e progressão","Figuras de linguagem"]}],"ex":2000,"pag":null},"p8v4":{"caps":[{"n":9,"t":"Narrativas","s":["Conto psicológico","Conto fantástico","Trecho de romance","Crônica reflexiva","Texto de teatro"]},{"n":10,"t":"Divulgação científica e imprensa","s":["Divulgação científica","Reportagem","Infográfico","Editorial","Notícia falsa × verdadeira"]},{"n":11,"t":"Textos que argumentam","s":["Artigo de opinião","Resenha crítica","Carta aberta","Debate","Petição e abaixo-assinado"]},{"n":12,"t":"Poesia e linguagem visual","s":["Poema moderno","Soneto","Letra de canção","Charge e cartum"]},{"n":13,"t":"Regras em contexto","s":["Ortografia e acentuação","Classes de palavras","Frase e concordância","Vocabulário e sentido"]}],"ex":2000,"pag":null},"p9v1":{"caps":[{"n":1,"t":"Ortografia, acentuação e crase: tudo o que cai","s":["Ortografia de concurso","Hífen e acentuação","Crase com testes práticos","Porquês e parônimos","Expressões que confundem"]},{"n":2,"t":"Classes de palavras: as funções do QUE, do SE e do COMO","s":["As funções do “que”","As funções do “se”","O “como” e o “a”","Verbos: uso formal","Pronomes: uso formal"]},{"n":3,"t":"Período composto: revisão completa","s":["Coordenadas","Substantivas","Adjetivas","Adverbiais","Reduzidas e desenvolvidas"]}],"ex":3500,"pag":null},"p9v2":{"caps":[{"n":4,"t":"Concordância","s":["Concordância verbal","Verbos impessoais e o “se”","Concordância nominal","Casos de prova"]},{"n":5,"t":"Regência e crase","s":["Os verbos que mais caem","Regência nominal","Relativo com preposição","Crase e regência"]},{"n":6,"t":"Colocação pronominal e pontuação","s":["Próclise, ênclise e mesóclise","Vírgula: todos os casos","Outros sinais","Pontuação que muda o sentido"]}],"ex":3500,"pag":null},"p9v3":{"caps":[{"n":7,"t":"Semântica e estilo","s":["Figuras de linguagem","Polissemia e ambiguidade","Denotação e conotação","Variação linguística","Vocabulário de prova"]},{"n":8,"t":"Coesão, coerência e reescrita","s":["Conectivos","Retomada e substituição","Reescrita de frases","Coerência"]}],"ex":2000,"pag":null},"p9v4":{"caps":[{"n":9,"t":"Literatura","s":["Conto e crônica","Trecho de romance","Texto de teatro"]},{"n":10,"t":"Imprensa e divulgação","s":["Reportagem","Divulgação científica","Infográfico","Notícia falsa × checagem"]},{"n":11,"t":"Argumentação","s":["Editorial","Artigo de opinião","Resenha crítica","Carta aberta","Texto dissertativo"]},{"n":12,"t":"Poesia e linguagem visual","s":["Poemas clássicos","Charge e cartum","Tirinha"]},{"n":13,"t":"Rumo às provas","s":["Gramática dentro de textos","Provas de leitura"]}],"ex":2000,"pag":null}};
+const ordem=[];anos.forEach(a=>['p','m'].forEach(s=>[1,2,3,4].forEach(v=>ordem.push({k:`${s}${a}v${v}`,s,a,v}))));
+const fAno=document.getElementById('fAno'),fMat=document.getElementById('fMat'),car=document.getElementById('car');
+let fa=0,fm='';
+fAno.innerHTML=[0,...anos].map(a=>`<button type="button" id="fa${a}" data-a="${a}" aria-pressed="${a===0}">${a?a+'º ano':'Todos'}</button>`).join('');
+fMat.innerHTML=[['','As duas'],['p','Português'],['m','Matemática']].map(([k,t])=>`<button type="button" id="fm${k||'x'}" data-m="${k}" aria-pressed="${k===''}">${t}</button>`).join('');
+const vis=()=>ordem.filter(b=>(!fa||b.a===fa)&&(!fm||b.s===fm));
+const drawCar=()=>{const L=vis();car.innerHTML=L.map(b=>`<button type="button" class="bk" data-k="${b.k}"><img src="img/b3d-${b.k}.webp" alt="" loading="lazy" width="480" height="560"><b>${nome[b.s]}</b><span>${b.a}º ano · Volume ${b.v}${b.a>=7?'<em>em produção</em>':''}</span></button>`).join('');car.scrollLeft=0;document.getElementById('carCount').textContent=`${L.length} livros`;fAno.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.a===fa));fMat.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===fm));};
+fAno.onclick=e=>{const b=e.target.closest('button');if(b){fa=+b.dataset.a;drawCar();}};
+fMat.onclick=e=>{const b=e.target.closest('button');if(b){fm=b.dataset.m;drawCar();}};
+drawCar();
+document.getElementById('carP').onclick=()=>car.scrollBy({left:-car.clientWidth*.8,behavior:'smooth'});
+document.getElementById('carN').onclick=()=>car.scrollBy({left:car.clientWidth*.8,behavior:'smooth'});
+
+/* página do livro */
+const bp=document.getElementById('bp'),bpBody=document.getElementById('bpBody');let curK=null;
+const okI='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#0d8a3e"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+const EVERY=[['Folha de acompanhamento','seção por seção, para o adulto ver o avanço.'],['Teste de diagnóstico','no começo e no fim do volume.'],['Seis degraus em cada seção','método, exemplo, treino, Portão, outros caminhos e desafio.'],['Questões no estilo das provas','colégio militar, olimpíadas e concursos, todas inéditas.'],['Simulados com tempo','para treinar o ritmo do dia da prova.'],['Caderno “Meus erros” e certificado','da faixa branca à preta.'],['Respostas no fim do livro','e passo a passo no QR Code.'],['QR Codes que crescem','questões novas e atualizadas, para ir além do básico.']];
+const pagesOf=k=>k==='p5v1'?pages.p.map(([n,t])=>[`img/p5-${n}.jpg`,t,pIdx['p'+n]]):k==='m5v1'?pages.m.map(([n,t])=>[`img/m5-${n}.jpg`,t,pIdx['m'+n]]):null;
+const openBook=k=>{const b=ordem.find(x=>x.k===k);if(!b)return;curK=k;const d=LIV[k];const sub=b.s+b.a;const caps=d.caps;const fut=b.a>=7;
+ const sib=[1,2,3,4].map(v=>`<button type="button" data-sib="${sub}v${v}" aria-current="${v===b.v}" aria-label="Volume ${v}"><img src="img/b3d-${sub}v${v}.webp" alt=""></button>`).join('');
+ 
+ const capTxt=`${caps.length===1?'Capítulo':'Capítulos'} ${caps[0].n}${caps.length>1?' a '+caps[caps.length-1].n:''}: ${caps.map(c=>c.t).join(', ')}.`;
+ bpBody.innerHTML=`<section class="band"><div class="wrap bphero ${b.s}"><div class="bpfig"><img id="bpImg" src="img/b3d-${k}.webp" data-i="${capaIdx[sub+b.v]}" alt="${nome[b.s]} ${b.a}º ano, volume ${b.v}"><div class="views" id="views"><button type="button" data-v="3d" aria-pressed="true">Livro</button><button type="button" data-v="capa" aria-pressed="false">Capa</button>${b.a===5?'<button type="button" data-v="contra" aria-pressed="false">Contracapa</button>':''}</div></div>
+ <div><span class="kick">${b.a}º ano · Volume ${b.v} de 4</span><h2 id="bpT">${nome[b.s]}, ${b.a}º ano</h2><p class="lead">${capTxt}</p>
+ <div class="stat"><div><strong>+${d.ex.toLocaleString('pt-BR')}</strong><span>exercícios${fut?' previstos':''}, todos com resposta</span></div><div><strong>${caps.length}</strong><span>${caps.length===1?'capítulo':'capítulos'} neste volume</span></div><div><strong>${d.pag?d.pag:'A4'}</strong><span>${d.pag?'páginas, formato A4':'formato do livro'}</span></div></div>
+ <h4 style="margin-top:28px">Os 4 volumes de ${nome[b.s]} do ${b.a}º ano</h4><div class="sibs" id="sibs">${sib}</div></div></div></section>
+ <section class="band" style="background:var(--tint)"><div class="wrap cols2 ${b.s}"><div><h4>O que tem neste volume</h4><div class="caps">${caps.map(c=>`<div class="cap"><b>${c.n}</b><div><h3>${c.t}</h3><ul>${c.s.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}</div>${fut?'<p class="note2">Livro em produção. Capítulos e seções conforme o plano aprovado, cobrindo toda a BNCC do ano.</p>':''}</div>
+ <div><h4>Em todo volume</h4><div class="every">${EVERY.map(([t,x])=>`<div>${okI}<p><b>${t}</b>: ${x}</p></div>`).join('')}</div></div></div></section>
+ ${FOL[k]?`<section class="band flipband"><div class="wrap ${b.s}"><h4>Folheie o livro</h4><p class="lead">Páginas reais deste volume. Algumas ficam nítidas para você conhecer o método; as outras, só no livro.</p><div class="fbx" id="fbx" tabindex="0" aria-label="Folheador: use as setas para virar as páginas"><div class="fbook" id="fbook"><div class="fpg L"></div><div class="fpg R"></div></div></div><div class="fbnav"><button type="button" id="fbP" aria-label="Página anterior">‹</button><span id="fbC" aria-live="polite"></span><button type="button" id="fbN" aria-label="Próxima página">›</button></div><p class="fbhint">Toque na página ou arraste para o lado.</p></div></section>`:`<section class="band flipband"><div class="wrap"><h4>Folheie o livro</h4><p class="lead">Este volume está em produção. Assim que o miolo ficar pronto, as páginas aparecem aqui.</p></div></section>`}`;
+ bp.hidden=false;bp.scrollTop=0;document.body.style.overflow='hidden';initFlip(k);
+ if(location.hash!=='#livro-'+k){try{history.replaceState(null,'','#livro-'+k);}catch(e){}}
+ try{document.getElementById('bpBack').focus({preventScroll:true});}catch(e){}};
+const closeBook=()=>{bp.hidden=true;document.body.style.overflow='';curK=null;try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}};
+const stepBook=d=>{const i=ordem.findIndex(x=>x.k===curK);openBook(ordem[(i+d+ordem.length)%ordem.length].k);};
+document.getElementById('bpBack').onclick=closeBook;
+document.getElementById('bpP').onclick=()=>stepBook(-1);
+document.getElementById('bpN').onclick=()=>stepBook(1);
+bp.addEventListener('click',e=>{const v=e.target.closest('#views button');if(v){const im=document.getElementById('bpImg');const b=ordem.find(x=>x.k===curK);im.src=v.dataset.v==='3d'?`img/b3d-${curK}.webp`:v.dataset.v==='capa'?capa(b.s,b.a,b.v):`img/contra-${curK}.jpg`;document.querySelectorAll('#views button').forEach(x=>x.setAttribute('aria-pressed',x===v));return;}
+ const s2=e.target.closest('#sibs button');if(s2)openBook(s2.dataset.sib);});
+
+/* folheador */
+const FOL={"p5v1":[["img/f/p5v1-00.jpg",1,1],["img/f/p5v1-01.jpg",0,3],["img/f/p5v1-02.jpg",1,5],["img/f/p5v1-03.jpg",1,7],["img/f/p5v1-04.jpg",1,8],["img/f/p5v1-05.jpg",0,9],["img/f/p5v1-06.jpg",0,10],["img/f/p5v1-07.jpg",0,11],["img/f/p5v1-08.jpg",1,22],["img/f/p5v1-09.jpg",0,23],["img/f/p5v1-10.jpg",0,57],["img/f/p5v1-11.jpg",0,91],["img/f/p5v1-12.jpg",0,125],["img/f/p5v1-13.jpg",0,159],["img/f/p5v1-14.jpg",0,193],["img/f/p5v1-15.jpg",0,227],["img/f/p5v1-16.jpg",1,263],["img/f/p5v1-17.jpg",0,266]],"p5v2":[["img/f/p5v2-00.jpg",1,1],["img/f/p5v2-01.jpg",1,5],["img/f/p5v2-02.jpg",1,7],["img/f/p5v2-03.jpg",1,8],["img/f/p5v2-04.jpg",1,9],["img/f/p5v2-05.jpg",0,10],["img/f/p5v2-06.jpg",0,11],["img/f/p5v2-07.jpg",0,12],["img/f/p5v2-08.jpg",1,20],["img/f/p5v2-09.jpg",0,21],["img/f/p5v2-10.jpg",0,44],["img/f/p5v2-11.jpg",0,67],["img/f/p5v2-12.jpg",0,90],["img/f/p5v2-13.jpg",0,113],["img/f/p5v2-14.jpg",0,136],["img/f/p5v2-15.jpg",0,159],["img/f/p5v2-16.jpg",1,185],["img/f/p5v2-17.jpg",0,188]],"p5v3":[["img/f/p5v3-00.jpg",1,1],["img/f/p5v3-01.jpg",0,5],["img/f/p5v3-02.jpg",1,7],["img/f/p5v3-03.jpg",1,8],["img/f/p5v3-04.jpg",1,21],["img/f/p5v3-05.jpg",1,22],["img/f/p5v3-06.jpg",0,23],["img/f/p5v3-07.jpg",0,24],["img/f/p5v3-08.jpg",0,25],["img/f/p5v3-09.jpg",0,26],["img/f/p5v3-10.jpg",0,57],["img/f/p5v3-11.jpg",0,88],["img/f/p5v3-12.jpg",0,119],["img/f/p5v3-13.jpg",0,150],["img/f/p5v3-14.jpg",0,181],["img/f/p5v3-15.jpg",0,212],["img/f/p5v3-16.jpg",1,242],["img/f/p5v3-17.jpg",0,245]],"p5v4":[["img/f/p5v4-00.jpg",1,1],["img/f/p5v4-01.jpg",0,6],["img/f/p5v4-02.jpg",1,9],["img/f/p5v4-03.jpg",1,16],["img/f/p5v4-04.jpg",0,17],["img/f/p5v4-05.jpg",0,18],["img/f/p5v4-06.jpg",0,19],["img/f/p5v4-07.jpg",1,26],["img/f/p5v4-08.jpg",0,27],["img/f/p5v4-09.jpg",0,59],["img/f/p5v4-10.jpg",0,91],["img/f/p5v4-11.jpg",0,123],["img/f/p5v4-12.jpg",0,155],["img/f/p5v4-13.jpg",0,187],["img/f/p5v4-14.jpg",0,219],["img/f/p5v4-15.jpg",0,251],["img/f/p5v4-16.jpg",1,288],["img/f/p5v4-17.jpg",0,291]],"m5v1":[["img/f/m5v1-00.jpg",1,1],["img/f/m5v1-01.jpg",1,7],["img/f/m5v1-02.jpg",1,9],["img/f/m5v1-03.jpg",1,10],["img/f/m5v1-04.jpg",1,11],["img/f/m5v1-05.jpg",0,12],["img/f/m5v1-06.jpg",0,13],["img/f/m5v1-07.jpg",0,14],["img/f/m5v1-08.jpg",1,26],["img/f/m5v1-09.jpg",0,27],["img/f/m5v1-10.jpg",0,68],["img/f/m5v1-11.jpg",0,109],["img/f/m5v1-12.jpg",0,150],["img/f/m5v1-13.jpg",0,191],["img/f/m5v1-14.jpg",0,232],["img/f/m5v1-15.jpg",0,273],["img/f/m5v1-16.jpg",1,313],["img/f/m5v1-17.jpg",0,316]],"m5v2":[["img/f/m5v2-00.jpg",1,1],["img/f/m5v2-01.jpg",0,3],["img/f/m5v2-02.jpg",1,5],["img/f/m5v2-03.jpg",1,6],["img/f/m5v2-04.jpg",1,7],["img/f/m5v2-05.jpg",0,8],["img/f/m5v2-06.jpg",0,9],["img/f/m5v2-07.jpg",0,10],["img/f/m5v2-08.jpg",1,23],["img/f/m5v2-09.jpg",0,24],["img/f/m5v2-10.jpg",0,63],["img/f/m5v2-11.jpg",0,102],["img/f/m5v2-12.jpg",0,141],["img/f/m5v2-13.jpg",0,180],["img/f/m5v2-14.jpg",0,219],["img/f/m5v2-15.jpg",0,258],["img/f/m5v2-16.jpg",1,295],["img/f/m5v2-17.jpg",0,298]],"m5v3":[["img/f/m5v3-00.jpg",1,1],["img/f/m5v3-01.jpg",0,6],["img/f/m5v3-02.jpg",1,9],["img/f/m5v3-03.jpg",1,11],["img/f/m5v3-04.jpg",1,12],["img/f/m5v3-05.jpg",0,13],["img/f/m5v3-06.jpg",0,14],["img/f/m5v3-07.jpg",0,15],["img/f/m5v3-08.jpg",1,19],["img/f/m5v3-09.jpg",0,20],["img/f/m5v3-10.jpg",0,54],["img/f/m5v3-11.jpg",0,88],["img/f/m5v3-12.jpg",0,122],["img/f/m5v3-13.jpg",0,156],["img/f/m5v3-14.jpg",0,190],["img/f/m5v3-15.jpg",0,224],["img/f/m5v3-16.jpg",1,261],["img/f/m5v3-17.jpg",0,264]],"m5v4":[["img/f/m5v4-00.jpg",1,1],["img/f/m5v4-01.jpg",0,5],["img/f/m5v4-02.jpg",1,7],["img/f/m5v4-03.jpg",1,9],["img/f/m5v4-04.jpg",1,22],["img/f/m5v4-05.jpg",1,23],["img/f/m5v4-06.jpg",0,24],["img/f/m5v4-07.jpg",0,25],["img/f/m5v4-08.jpg",0,26],["img/f/m5v4-09.jpg",0,27],["img/f/m5v4-10.jpg",0,58],["img/f/m5v4-11.jpg",0,89],["img/f/m5v4-12.jpg",0,120],["img/f/m5v4-13.jpg",0,151],["img/f/m5v4-14.jpg",0,182],["img/f/m5v4-15.jpg",0,213],["img/f/m5v4-16.jpg",1,248],["img/f/m5v4-17.jpg",0,251]],"p6v1":[["img/f/p6v1-00.jpg",1,1],["img/f/p6v1-01.jpg",1,5],["img/f/p6v1-02.jpg",1,8],["img/f/p6v1-03.jpg",1,10],["img/f/p6v1-04.jpg",1,11],["img/f/p6v1-05.jpg",0,12],["img/f/p6v1-06.jpg",0,13],["img/f/p6v1-07.jpg",0,14],["img/f/p6v1-08.jpg",1,23],["img/f/p6v1-09.jpg",0,24],["img/f/p6v1-10.jpg",0,56],["img/f/p6v1-11.jpg",0,88],["img/f/p6v1-12.jpg",0,120],["img/f/p6v1-13.jpg",0,152],["img/f/p6v1-14.jpg",0,184],["img/f/p6v1-15.jpg",0,216],["img/f/p6v1-16.jpg",1,246],["img/f/p6v1-17.jpg",0,249]],"p6v2":[["img/f/p6v2-00.jpg",1,1],["img/f/p6v2-01.jpg",1,5],["img/f/p6v2-02.jpg",1,8],["img/f/p6v2-03.jpg",1,10],["img/f/p6v2-04.jpg",1,11],["img/f/p6v2-05.jpg",0,12],["img/f/p6v2-06.jpg",0,13],["img/f/p6v2-07.jpg",0,14],["img/f/p6v2-08.jpg",1,28],["img/f/p6v2-09.jpg",0,29],["img/f/p6v2-10.jpg",0,59],["img/f/p6v2-11.jpg",0,89],["img/f/p6v2-12.jpg",0,119],["img/f/p6v2-13.jpg",0,149],["img/f/p6v2-14.jpg",0,179],["img/f/p6v2-15.jpg",0,209],["img/f/p6v2-16.jpg",1,242],["img/f/p6v2-17.jpg",0,245]],"p6v3":[["img/f/p6v3-00.jpg",1,1],["img/f/p6v3-01.jpg",1,5],["img/f/p6v3-02.jpg",1,7],["img/f/p6v3-03.jpg",1,8],["img/f/p6v3-04.jpg",1,23],["img/f/p6v3-05.jpg",1,25],["img/f/p6v3-06.jpg",0,26],["img/f/p6v3-07.jpg",0,27],["img/f/p6v3-08.jpg",0,28],["img/f/p6v3-09.jpg",0,29],["img/f/p6v3-10.jpg",0,50],["img/f/p6v3-11.jpg",0,71],["img/f/p6v3-12.jpg",0,92],["img/f/p6v3-13.jpg",0,113],["img/f/p6v3-14.jpg",0,134],["img/f/p6v3-15.jpg",0,155],["img/f/p6v3-16.jpg",1,175],["img/f/p6v3-17.jpg",0,178]],"p6v4":[["img/f/p6v4-00.jpg",1,1],["img/f/p6v4-01.jpg",1,6],["img/f/p6v4-02.jpg",1,10],["img/f/p6v4-03.jpg",1,18],["img/f/p6v4-04.jpg",0,19],["img/f/p6v4-05.jpg",0,20],["img/f/p6v4-06.jpg",0,21],["img/f/p6v4-07.jpg",1,29],["img/f/p6v4-08.jpg",0,30],["img/f/p6v4-09.jpg",0,66],["img/f/p6v4-10.jpg",0,102],["img/f/p6v4-11.jpg",0,138],["img/f/p6v4-12.jpg",0,174],["img/f/p6v4-13.jpg",0,210],["img/f/p6v4-14.jpg",1,246],["img/f/p6v4-15.jpg",0,282],["img/f/p6v4-16.jpg",1,321],["img/f/p6v4-17.jpg",0,324]],"m6v1":[["img/f/m6v1-00.jpg",1,1],["img/f/m6v1-01.jpg",1,5],["img/f/m6v1-02.jpg",1,7],["img/f/m6v1-03.jpg",1,8],["img/f/m6v1-04.jpg",1,9],["img/f/m6v1-05.jpg",0,10],["img/f/m6v1-06.jpg",0,11],["img/f/m6v1-07.jpg",0,12],["img/f/m6v1-08.jpg",1,23],["img/f/m6v1-09.jpg",0,24],["img/f/m6v1-10.jpg",0,57],["img/f/m6v1-11.jpg",0,90],["img/f/m6v1-12.jpg",0,123],["img/f/m6v1-13.jpg",0,156],["img/f/m6v1-14.jpg",0,189],["img/f/m6v1-15.jpg",0,222],["img/f/m6v1-16.jpg",1,257],["img/f/m6v1-17.jpg",0,260]],"m6v2":[["img/f/m6v2-00.jpg",1,1],["img/f/m6v2-01.jpg",1,5],["img/f/m6v2-02.jpg",1,7],["img/f/m6v2-03.jpg",1,8],["img/f/m6v2-04.jpg",1,9],["img/f/m6v2-05.jpg",0,10],["img/f/m6v2-06.jpg",0,11],["img/f/m6v2-07.jpg",0,12],["img/f/m6v2-08.jpg",1,28],["img/f/m6v2-09.jpg",0,29],["img/f/m6v2-10.jpg",0,68],["img/f/m6v2-11.jpg",0,107],["img/f/m6v2-12.jpg",0,146],["img/f/m6v2-13.jpg",0,185],["img/f/m6v2-14.jpg",0,224],["img/f/m6v2-15.jpg",0,263],["img/f/m6v2-16.jpg",1,304],["img/f/m6v2-17.jpg",0,307]],"m6v3":[["img/f/m6v3-00.jpg",1,1],["img/f/m6v3-01.jpg",1,5],["img/f/m6v3-02.jpg",1,7],["img/f/m6v3-03.jpg",1,9],["img/f/m6v3-04.jpg",1,10],["img/f/m6v3-05.jpg",0,11],["img/f/m6v3-06.jpg",0,12],["img/f/m6v3-07.jpg",0,13],["img/f/m6v3-08.jpg",1,25],["img/f/m6v3-09.jpg",0,26],["img/f/m6v3-10.jpg",0,63],["img/f/m6v3-11.jpg",0,100],["img/f/m6v3-12.jpg",0,137],["img/f/m6v3-13.jpg",0,174],["img/f/m6v3-14.jpg",0,211],["img/f/m6v3-15.jpg",0,248],["img/f/m6v3-16.jpg",1,289],["img/f/m6v3-17.jpg",0,292]],"m6v4":[["img/f/m6v4-00.jpg",1,1],["img/f/m6v4-01.jpg",1,6],["img/f/m6v4-02.jpg",1,9],["img/f/m6v4-03.jpg",1,12],["img/f/m6v4-04.jpg",1,13],["img/f/m6v4-05.jpg",0,14],["img/f/m6v4-06.jpg",0,15],["img/f/m6v4-07.jpg",0,16],["img/f/m6v4-08.jpg",1,20],["img/f/m6v4-09.jpg",0,21],["img/f/m6v4-10.jpg",0,67],["img/f/m6v4-11.jpg",0,113],["img/f/m6v4-12.jpg",0,159],["img/f/m6v4-13.jpg",0,205],["img/f/m6v4-14.jpg",0,251],["img/f/m6v4-15.jpg",0,297],["img/f/m6v4-16.jpg",1,346],["img/f/m6v4-17.jpg",0,349]]};
+const lockI='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+let fbRO=null;
+const initFlip=k=>{const P=FOL[k];const box=document.getElementById('fbx');if(!P||!box)return;
+ const book=document.getElementById('fbook'),L=book.querySelector('.L'),Rp=book.querySelector('.R');
+ const cnt=document.getElementById('fbC'),bP=document.getElementById('fbP'),bN=document.getElementById('fbN');
+ const n=P.length;let one=false,st=0,busy=false;
+ const html=x=>x?`<img src="${x[0]}" alt="" draggable="false">${x[1]?'':`<span class="lock">${lockI}Só no livro</span>`}`:'<div class="blank"></div>';
+ const pair=t=>one?[null,P[t]||null]:[t>0?P[2*t-1]||null:null,P[2*t]||null];
+ const last=()=>one?n-1:Math.floor(n/2);
+ const paint=()=>{const [a,b]=pair(st);L.innerHTML=html(a);Rp.innerHTML=html(b);
+  const [x,y]=one?[st+1,st+1]:[Math.max(1,2*st),Math.min(n,2*st+1)];
+  cnt.textContent=x===y?`Página ${x} de ${n}`:`Páginas ${x} e ${y} de ${n}`;bP.disabled=st<=0;bN.disabled=st>=last();};
+ const size=()=>{const W=box.clientWidth;const was=one;one=W<640;const pw=one?Math.min(W-28,420):Math.min((W-28)/2,430);
+  book.style.setProperty('--pw',pw+'px');book.style.setProperty('--ph',(pw*877/620)+'px');book.classList.toggle('one',one);
+  if(was!==one){st=one?Math.min(n-1,Math.max(0,2*st-1)):Math.ceil(st/2);}paint();};
+ const leafEl=(front,back,start)=>{const lf=document.createElement('div');lf.className='leaf';lf.innerHTML=`<div class="f">${html(front)}</div><div class="b">${html(back)}</div>`;lf.style.transform=`rotateY(${start}deg)`;book.appendChild(lf);return lf;};
+ const run=(lf,to,done)=>{busy=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{lf.style.transform=`rotateY(${to}deg)`;}));
+  let fin=false;const end=()=>{if(fin)return;fin=true;lf.remove();busy=false;done();};lf.addEventListener('transitionend',end,{once:true});setTimeout(end,1100);};
+ const next=()=>{if(busy||st>=last())return;const [,cR]=pair(st);const [nL,nR]=pair(st+1);const lf=leafEl(cR,nL,0);Rp.innerHTML=html(nR);
+  run(lf,-180,()=>{st++;paint();});};
+ const prev=()=>{if(busy||st<=0)return;const [cL]=pair(st);const [pL,pR]=pair(st-1);const lf=leafEl(pR,cL,-180);L.innerHTML=html(pL);
+  run(lf,0,()=>{st--;paint();});};
+ bP.onclick=prev;bN.onclick=next;
+ L.onclick=prev;Rp.onclick=()=>{if(one&&false)return;next();};
+ let x0=null;book.onpointerdown=e=>{x0=e.clientX;};book.onpointerup=e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){e.preventDefault();dx<0?next():prev();}};
+ box.onkeydown=e=>{if(e.key==='ArrowRight'){next();e.preventDefault();}if(e.key==='ArrowLeft'){prev();e.preventDefault();}};
+ if(fbRO)fbRO.disconnect();fbRO=new ResizeObserver(size);fbRO.observe(box);size();};
+const route=()=>{const m=location.hash.match(/^#livro-([pm][5-9]v[1-4])$/);if(m)openBook(m[1]);else if(!bp.hidden)closeBook();};
+window.addEventListener('hashchange',route);
+const row=(list)=>list.map(([s,a,v])=>s?`<img data-k="${s}${a}v${v}" src="img/b3d-${s}${a}v${v}.webp" data-i="${capaIdx[s+a+v]}" alt="${nome[s]} ${a}º ano, volume ${v}">`:'<span class="split"></span>').join('');
+document.getElementById('kit5').innerHTML=row([...[1,2,3,4].map(v=>['p',5,v]),[null],...[1,2,3,4].map(v=>['m',5,v])]);
+document.getElementById('kitEnd').innerHTML=row(anos.map(a=>['p',a,1]).concat([[null]],anos.map(a=>['m',a,1])));
+
+/* por dentro */
+const pages={p:[[1,'Folha de rosto','Com espaço para o nome da criança.'],[5,'Teste de diagnóstico','Um exercício de cada seção, antes de começar.'],[7,'Abertura do capítulo','O que a criança vai aprender, em palavras simples.'],[8,'Regra e método-base','Método, exemplo, cuidado e palavra nova.'],[9,'Treino','A receita fica ao lado do exercício.'],[19,'Estilo colégio militar','Questões inéditas com o raciocínio dessas provas.'],[22,'Portão','10 questões sem olhar o livro.'],[23,'Outros caminhos','Atalhos depois que o método está firme.'],[34,'Cuidado','O erro mais comum, avisado antes.'],[43,'Ler a pergunta','Sublinhar o que a pergunta pede.'],[203,'Ditado com áudio','O QR Code dita as palavras.'],[209,'Desafio','Pegadinhas de verdade, para pensar.'],[245,'Segunda fase','Escrever a solução, como nas olimpíadas.'],[263,'Certificado de faixas','Da faixa branca à preta.'],[269,'Respostas','Todas no fim do volume. O passo a passo está no QR Code.']],
+ m:[[1,'Como usar este livro','Duas páginas que explicam o caminho.'],[2,'O caminho de cada seção','Corrida, Treino, Portão, Outros caminhos, Desafio.'],[4,'Meu ritmo','A criança anota quando começou e quando passou no Portão.'],[7,'Meu acompanhamento','Tudo numa folha para o adulto.'],[10,'Abertura do capítulo','Números naturais.'],[11,'Regra e método-base','O que é, como fazer, exemplo resolvido.'],[12,'Corrida','Contas rápidas com tempo e meta.'],[102,'Conta armada','A receita passo a passo ao lado.'],[222,'Questões de provas reais','Indicadas por QR Code.'],[240,'Múltiplos e divisores','O método antes do treino.'],[306,'Prova no formato de olimpíada','Simulado com tempo.'],[312,'Meus erros','O que fiz, por que errei, como é o certo.'],[318,'Respostas','Todas no livro, sem precisar de internet.']]};
+const pre={p:'p5',m:'m5'};const lab={p:'Português 5º ano',m:'Matemática 5º ano'};
+const pIdx={};['p','m'].forEach(s=>pages[s].forEach(([n,t])=>{pIdx[s+n]=add(`img/${pre[s]}-${n}.jpg`,`${lab[s]} · página ${n} · ${t}`);}));
+const rail=document.getElementById('rail');
+const showRail=s=>{rail.innerHTML=pages[s].map(([n,t,d])=>`<figure><img class="zoom" src="img/${pre[s]}-${n}.jpg" data-i="${pIdx[s+n]}" alt="${t}" loading="lazy"><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('');rail.scrollLeft=0;document.getElementById('ip').setAttribute('aria-pressed',s==='p');document.getElementById('im').setAttribute('aria-pressed',s==='m');};
+document.getElementById('ip').onclick=()=>showRail('p');document.getElementById('im').onclick=()=>showRail('m');showRail('p');
+document.querySelectorAll('.railnav button').forEach(b=>b.onclick=()=>rail.scrollBy({left:+b.dataset.d*rail.clientWidth*.8,behavior:'smooth'}));
+
+/* imagens soltas */
+document.querySelectorAll('img[data-g]').forEach(im=>{im.dataset.i=add(im.getAttribute('src'),im.alt);});
+
+/* ampliar */
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');let cur=0;
+const open=i=>{cur=(i+gal.length)%gal.length;li.src=gal[cur].src;li.alt=gal[cur].cap;lc.textContent=gal[cur].cap;lb.hidden=false;};
+const shut=()=>{lb.hidden=true;};
+document.addEventListener('click',e=>{const bk=e.target.closest('[data-k]');if(bk&&!bp.contains(bk)){openBook(bk.dataset.k);return;}const im=e.target.closest('img[data-i]');if(im&&!lb.contains(im))open(+im.dataset.i);});
+document.getElementById('lbX').onclick=shut;document.getElementById('lbP').onclick=()=>open(cur-1);document.getElementById('lbN').onclick=()=>open(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)shut();});
+document.addEventListener('keydown',e=>{if(lb.hidden){if(!bp.hidden&&e.key==='Escape')closeBook();return;}if(e.key==='Escape')shut();if(e.key==='ArrowLeft')open(cur-1);if(e.key==='ArrowRight')open(cur+1);});
+route();
+}
+</script>
